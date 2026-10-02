@@ -46,9 +46,9 @@
     "toolsSettings" $toolsSettings
     "toolAliases" (dict)
     "allowedTools" $tools
-    "resources" $k.resources
+    "resources" (concat $k.resources $k.resources_cli_only)
     "hooks" (dict)
     "includeMcpJson" false
     "model" nil
 -}}
-{{ toPrettyJson $config | replace "~/" (printf "%s/" .chezmoi.homeDir) }}
+{{ toPrettyJson $config | replace "~/" (printf "%s/" .chezmoi.homeDir) | replace "${sourceDir}" .chezmoi.sourceDir }}
