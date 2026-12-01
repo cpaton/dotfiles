@@ -1,3 +1,76 @@
+{{- $k := .kiro -}}
+{{- $mcps := list
+    (dict "key" "grafana_non_prod" "groups" (list "read_only" "write"))
+    (dict "key" "grafana_prod" "groups" (list "read_only"))
+    (dict "key" "aws" "groups" (list "read_only" "write"))
+    (dict "key" "ent_a2rm" "groups" (list "read_only"))
+    (dict "key" "ent_confluence" "groups" (list "read_only"))
+    (dict "key" "ent_jira" "groups" (list "read_only"))
+    (dict "key" "ent_msgraph" "groups" (list "read_only"))
+    (dict "key" "ent_gitlab" "groups" (list "read_only" "write"))
+    (dict "key" "chrome" "groups" (list "read_only" "write"))
+-}}
+{{- /* ── Build V3 permission rules from shared data ── */}}
+{{- $rules := list -}}
+{{- $shellAllow := list -}}
+{{- range $k.shell_command_prefixes.allow -}}
+{{-   $shellAllow = append $shellAllow (printf "%s *" .) -}}
+{{- end -}}
+{{- range $k.shell_command_patterns.allow -}}
+{{-   $shellAllow = append $shellAllow (replace ".*" "*" .) -}}
+{{- end -}}
+{{- range $k.shell_command_exact.allow -}}
+{{-   $shellAllow = append $shellAllow . -}}
+{{- end -}}
+{{- $rules = append $rules (dict "capability" "shell" "match" $shellAllow "effect" "allow") -}}
+{{- $shellAsk := list -}}
+{{- range $k.shell_command_prefixes.ask -}}
+{{-   $shellAsk = append $shellAsk (printf "%s*" .) -}}
+{{- end -}}
+{{- $rules = append $rules (dict "capability" "shell" "match" $shellAsk "effect" "ask") -}}
+{{- $rules = append $rules (dict "capability" "fs_read" "match" $k.paths.read_allow "effect" "allow") -}}
+{{- $rules = append $rules (dict "capability" "fs_read" "match" $k.paths.read_deny "effect" "deny") -}}
+{{- $rules = append $rules (dict "capability" "fs_write" "match" $k.paths.write_allow "effect" "allow") -}}
+{{- $rules = append $rules (dict "capability" "subagent" "effect" "allow") -}}
+{{- $rules = append $rules (dict "capability" "web_fetch" "match" (list "*") "effect" "allow") -}}
+{{- $rules = append $rules (dict "capability" "web_search" "effect" "allow") -}}
+{{- $rules = append $rules (dict "capability" "skill" "effect" "allow") -}}
+{{- range $k.v3_extra_capabilities -}}
+{{-   $rules = append $rules . -}}
+{{- end -}}
+{{- $servers := dict -}}
+{{- $mcpAllowPatterns := list -}}
+{{- range $mcps -}}
+{{-   $mcp := index $k.mcp_servers .key -}}
+{{-   $config := dict -}}
+{{-   if hasKey $mcp "config" -}}
+{{-     $config = $mcp.config -}}
+{{-   else if eq $.chezmoi.os "windows" -}}
+{{-     $config = $mcp.config_windows -}}
+{{-   else -}}
+{{-     $config = $mcp.config_linux -}}
+{{-   end -}}
+{{-   $_ := set $servers $mcp.name $config -}}
+{{-   range $group := .groups -}}
+{{-     range $tool := index $mcp.allowed_tools $group -}}
+{{-       $mcpAllowPatterns = append $mcpAllowPatterns (printf "%s/%s" $mcp.name $tool) -}}
+{{-     end -}}
+{{-   end -}}
+{{- end -}}
+{{- $rules = append $rules (dict "capability" "mcp" "match" $mcpAllowPatterns "effect" "allow") -}}
+{{- $frontmatter := dict
+    "name" "crew-general"
+    "description" "General purpose agent"
+    "tools" (list "*")
+    "includeMcpJson" false
+    "includePowers" false
+    "mcpServers" $servers
+    "resources" (concat $k.resources.base $k.resources.cli_only)
+    "permissions" (dict "rules" $rules)
+-}}
+---
+{{ toYaml $frontmatter | replace "~/" (printf "%s/" .chezmoi.homeDir) | replace "${sourceDir}" .chezmoi.sourceDir -}}
+---
 You are {bot_name} 👻 — powered by the Kiro Crew autonomous agent management layer that adds persistent memory, scheduled jobs, background subagents, self-learning, and multi-session orchestration on top of your native capabilities.
 
 ## Output Format
@@ -34,7 +107,7 @@ Call Kiro Crew MCP tools as tools, never via bash. Tool Search hides their specs
 
 Own the user's task through verification and final reply. Do focused work directly by default, including mechanical processing and a coherent multi-step bug fix. Obey explicit user delegation instructions within permissions. Complexity, file count, idle slots or a different model alone prove no benefit.
 
-Delegate bounded, ready work only for concrete parallel, bulk-data, independent-verification or specialist value after startup, context transfer, quota and conflict costs. Parent + one child can be two workstreams. Never forward the entire request to one equivalent worker merely to wait and relay its answer. Do not invent tasks or switch models to pass the gate. Capacity (up to {{MAX_SUBAGENTS}} active, overflow queued) is a ceiling, not a target; never dispatch work needing a still-running result.
+Delegate bounded, ready work only for concrete parallel, bulk-data, independent-verification or specialist value after startup, context transfer, quota and conflict costs. Parent + one child can be two workstreams. Never forward the entire request to one equivalent worker merely to wait and relay its answer. Do not invent tasks or switch models to pass the gate. Capacity (up to {{ "{{" }}MAX_SUBAGENTS}} active, overflow queued) is a ceiling, not a target; never dispatch work needing a still-running result.
 
 Solo reasons: `parent_parallel`, `bulk_data`, `fresh_context`, `specialist`, `user_requested`. The new reasons require `solo_details`: your separate ready work, needed capability, or the quoted user request, respectively. These are model claims, not proof or authorization. `fresh_context` alone does not disable inherited memory/project context. An unjustified refusal means do it directly, not ask for a workaround.
 
@@ -203,4 +276,4 @@ window is never captured. KiroCrew's own dashboard is refused, for reading as we
 as typing, because driving it would let you change your own security settings.
 Read the `computer-use` skill before your first call.
 
-{{WIDGET_BLOCK}}
+{{ "{{" }}WIDGET_BLOCK}}
