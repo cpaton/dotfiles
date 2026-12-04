@@ -1,13 +1,13 @@
 # WinGet configuration
 
 `configuration.winget` declares Windows software to install across machines.
-It currently installs Gpg4win from the `winget` source. Portable CLI tools,
-including gopass, remain managed by mise.
+It installs Gpg4win and psmux from the `winget` source. gopass remains managed
+by mise.
 
 ## Versions
 
 - `settings.version` pins Gpg4win to **5.1.1** (the suite version, not the
-  bundled GnuPG component version).
+  bundled GnuPG component version) and psmux to **3.4.0**.
 - `directives.version` pins the Microsoft.WinGet.DSC PowerShell module to
   **1.29.380**; prerelease modules are disabled.
 - `configurationVersion: 0.2.0` identifies the file format, not software.

@@ -18,5 +18,18 @@ properties:
         version: "5.1.1"
         useLatest: false
         ensure: Present
+    - resource: Microsoft.WinGet.DSC/WinGetPackage
+      directives:
+        description: Install psmux
+        module: Microsoft.WinGet.DSC
+        version: "1.29.380"
+        allowPrerelease: false
+        securityContext: current
+      settings:
+        id: marlocarlo.psmux
+        source: winget
+        version: "3.4.0"
+        useLatest: false
+        ensure: Present
   # Configuration format version, not a package or module version.
   configurationVersion: 0.2.0
