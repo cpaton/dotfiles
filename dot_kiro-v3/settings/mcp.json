@@ -1,12 +1,24 @@
 {
-  "mcpServers": {
-    "rates-mcr-uat": {
-      "url": "https://fusion-rates-message-lib-mcp-uat.mcr-npd.tpicapcloud.com/mcp",
-      "oauth": {
-        "clientId": "0oalq55tikJ4wV6A60i7",
-        "oauthScopes": ["tpicap.rates.message-lib.mcp.read"],
-        "redirectUri": "http://localhost:7778/oauth/callback"
-      }
+    "mcpServers": {
+        "rates-mcr-uat": {
+            "url": "https://fusion-rates-message-lib-mcp-uat.mcr-npd.tpicapcloud.com/mcp",
+            "oauth": {
+                "clientId": "0oalq55tikJ4wV6A60i7",
+                "oauthScopes": [
+                    "tpicap.rates.message-lib.mcp.read"
+                ],
+                "redirectUri": "http://localhost:7778/oauth/callback"
+            }
+        },
+        "analytics-dev": {
+            "url": "https://mcp-alpha-dev.axi-npd.tpicapcloud.com/mcp",
+            "oauth": {
+                "clientId": "0oalxpd8tsvZeSJFo0i7",
+                "oauthScopes": [
+                    "tpicap.analytics.mcp.read"
+                ],
+                "redirectUri": "http://localhost:7778/oauth/callback"
+            }
+        }
     }
-  }
 }
