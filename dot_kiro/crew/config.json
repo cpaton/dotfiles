@@ -1,7 +1,7 @@
 {
   "meta": {
-    "lastTouchedVersion": "0.13.1",
-    "lastTouchedAt": "2026-11-24T18:34:33.338680+00:00"
+    "lastTouchedVersion": "0.14.3",
+    "lastTouchedAt": "2026-12-08T09:33:33.034367+00:00"
   },
   "agent": {
     "approval_mode": "auto",
@@ -37,7 +37,12 @@
       "pptx-maker",
       "project-scaffolder",
       "spec-builder",
-      "ficsit"
+      "ficsit",
+      "agent-worlds",
+      "code-review-sage",
+      "crew-companion",
+      "mochi",
+      "ops-mission-control"
     ],
     "apps_trusted_local": [],
     "apps_trusted_repositories": {
@@ -54,7 +59,12 @@
       "papyrus": "https://github.com/KiroCrewCaptain/kirocrew-app-papyrus",
       "pptx-maker": "https://github.com/KiroCrewCaptain/kirocrew-app-pptx-maker",
       "project-scaffolder": "https://github.com/KiroCrewCaptain/kirocrew-app-project-scaffolder",
-      "spec-builder": "https://github.com/KiroCrewCaptain/kirocrew-app-spec-builder"
+      "spec-builder": "https://github.com/KiroCrewCaptain/kirocrew-app-spec-builder",
+      "agent-worlds": "https://github.com/KiroCrewCaptain/kirocrew-app-agent-worlds",
+      "code-review-sage": "https://github.com/KiroCrewCaptain/kirocrew-app-code-review-sage",
+      "crew-companion": "https://github.com/KiroCrewCaptain/kirocrew-app-crew-companion",
+      "mochi": "https://github.com/KiroCrewCaptain/kirocrew-app-mochi",
+      "ops-mission-control": "https://github.com/KiroCrewCaptain/kirocrew-app-ops-mission-control"
     },
     "jail": "auto",
     "dangerously_skip_permissions": true,
@@ -202,6 +212,46 @@
         "addedName": true,
         "setRepository": true,
         "removedLocal": false
+      },
+      "agent-worlds": {
+        "state": "adopted",
+        "repository": "https://github.com/KiroCrewCaptain/kirocrew-app-agent-worlds",
+        "commit": "9ba160acbb485894f9a8e7dfbe4cc8da5cd36951",
+        "addedName": true,
+        "setRepository": true,
+        "removedLocal": false
+      },
+      "code-review-sage": {
+        "state": "adopted",
+        "repository": "https://github.com/KiroCrewCaptain/kirocrew-app-code-review-sage",
+        "commit": "711261d196f5ea4fa8027bbaa0e4991b11f3d402",
+        "addedName": true,
+        "setRepository": true,
+        "removedLocal": false
+      },
+      "crew-companion": {
+        "state": "adopted",
+        "repository": "https://github.com/KiroCrewCaptain/kirocrew-app-crew-companion",
+        "commit": "2eb2e98469149ea740d7f82b6df701dbf872c9a3",
+        "addedName": true,
+        "setRepository": true,
+        "removedLocal": false
+      },
+      "mochi": {
+        "state": "adopted",
+        "repository": "https://github.com/KiroCrewCaptain/kirocrew-app-mochi",
+        "commit": "5db17b967894c411621ea6dcfba294da262d4173",
+        "addedName": true,
+        "setRepository": true,
+        "removedLocal": false
+      },
+      "ops-mission-control": {
+        "state": "adopted",
+        "repository": "https://github.com/KiroCrewCaptain/kirocrew-app-ops-mission-control",
+        "commit": "92e26de80e09f5ce1cbb2051eab43bd5c919eb31",
+        "addedName": true,
+        "setRepository": true,
+        "removedLocal": false
       }
     },
     "apps_builtin_adoption_nav": {
@@ -260,6 +310,26 @@
       "spec-builder": {
         "route": "/spec-builder",
         "icon": "ClipboardList"
+      },
+      "agent-worlds": {
+        "route": "/worlds",
+        "icon": "Gamepad2"
+      },
+      "code-review-sage": {
+        "route": "/code-review-sage",
+        "icon": "ScanSearch"
+      },
+      "crew-companion": {
+        "route": "/crew-companion",
+        "icon": "Ghost"
+      },
+      "mochi": {
+        "route": "/mochi",
+        "icon": "Cat"
+      },
+      "ops-mission-control": {
+        "route": "/ops-mission-control",
+        "icon": "Radio"
       }
     }
   },
@@ -458,9 +528,11 @@
     "language": "",
     "recent_tint_count": 0,
     "update_nudge": {
-      "version": "0.12.2",
-      "snoozed_until": 1794576584.365,
-      "skipped": false
+      "version": "0.14.1",
+      "snoozed_until": 1796342556.538,
+      "skipped": false,
+      "skipped_versions": [],
+      "stored_at": 1796256156.7374654
     },
     "onboarded": true,
     "import_onboarded": true,
@@ -705,7 +777,6 @@
     "probe_failure_threshold": 3
   },
   "mcp_gateway": {
-    "enabled": false,
     "apps_enabled": true,
     "forward_declared_env": true,
     "socket_path": "",
@@ -715,7 +786,18 @@
     "max_backends": 64,
     "stub_servers": [],
     "poolable_servers": [],
-    "stub_overrides": {},
+    "stub_overrides": {
+      "aws": true,
+      "chrome": true,
+      "ent-a2rm": true,
+      "ent-aws": true,
+      "ent-confluence": true,
+      "ent-gitlab": true,
+      "ent-jira": true,
+      "ent-msgraph": true,
+      "grafana_non_prod": true,
+      "grafana_prod": true
+    },
     "pool_identity_env": [],
     "prewarm_count": 0,
     "read_buffer_limit_bytes": 67108864,
@@ -814,8 +896,6 @@
     "enabled": false,
     "local_dir": "",
     "export_interval_seconds": 60,
-    "retention_days": 0,
-    "max_total_mb": 0,
     "otlp_endpoint": "",
     "beacon_enabled": true,
     "beacon_endpoint": "https://d175o3ylxqum0e.cloudfront.net"
