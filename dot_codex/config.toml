@@ -68,6 +68,9 @@ enabled = true
 [plugins."codex-app-tools@openai-bundled"]
 enabled = true
 
+[plugins."plan@openai-bundled"]
+enabled = true
+
 [mcp_servers.node_repl]
 args = []
 command = 'C:\Users\craig\AppData\Local\OpenAI\Codex\runtimes\cua_node\23b8c1efed953688\bin\node_repl.exe'
@@ -88,7 +91,7 @@ BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
 BROWSER_USE_CODEX_APP_VERSION = "26.1117.41037"
 NODE_REPL_TRUSTED_SERVICES = '{"browser":"C:/Users/craig/.codex/plugins/cache/openai-bundled/browser/26.1117.41037/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 SKY_CUA_NATIVE_PIPE = "1"
-SKY_CUA_NATIVE_PIPE_DIRECTORY = '\\.\pipe\codex-computer-use-2226c25a-ee69-4adc-9dea-5c78c09689f3'
+SKY_CUA_NATIVE_PIPE_DIRECTORY = '\\.\pipe\codex-computer-use-492e0aef-03f5-4fbf-ae97-7eb6965d5aa4'
 CODEX_CLI_PATH = 'C:\Users\craig\AppData\Local\OpenAI\Codex\bin\31fb36cfc4b38f05\codex.exe'
 NODE_REPL_UNTRUSTED_ENV_ALLOWLIST = "CODEX_WINDOWS_REGISTERED_CORE"
 NODE_REPL_LAZY_TRUSTED_WORKER = "0"
