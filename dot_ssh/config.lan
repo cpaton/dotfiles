@@ -5,14 +5,18 @@ Host storage
 	IdentityFile ~/.ssh/craig-lan.pub
 
 Host bee
-	Hostname bee.lan
-	IdentitiesOnly true
-	IdentityFile ~/.ssh/craig-lan.pub
+    Hostname bee.lan
+    IdentitiesOnly true
+    IdentityFile ~/.ssh/craig-lan.pub
     ForwardAgent yes
+    RemoteForward /run/user/1000/gnupg/S.gpg-agent /run/user/1000/gnupg/S.gpg-agent.extra
+    ExitOnForwardFailure no
 
 Host bee-root
-	Hostname bee.lan
-	User root
-	IdentitiesOnly true
-	IdentityFile ~/.ssh/craig-lan.pub
+    Hostname bee.lan
+    User root
+    IdentitiesOnly true
+    IdentityFile ~/.ssh/craig-lan.pub
     ForwardAgent yes
+    RemoteForward /run/user/0/gnupg/S.gpg-agent /run/user/1000/gnupg/S.gpg-agent.extra
+    ExitOnForwardFailure no
