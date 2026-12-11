@@ -27,5 +27,12 @@ uv = "latest"
 vals = "latest"
 zoxide = "latest"
 
+[tools."github:PowerShell/Win32-OpenSSH"]
+version = "latest"
+os = "windows"
+prerelease = true
+platforms.windows-x64.asset_pattern = "OpenSSH-Win64.zip"
+platforms.windows-arm64.asset_pattern = "OpenSSH-ARM64.zip"
+
 [settings]
 lockfile = true
