@@ -212,17 +212,63 @@ function Lock-ScoopPackages {
     }
 }
 
+function Update-ScoopBuckets {
+    [CmdletBinding()]
+    param()
+
+    $git = Get-Command git -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $git) {
+        Write-Warning 'Git is unavailable; using local Scoop manifests.'
+        return
+    }
+
+    # A direct Git pull would leave Scoop's optional search index stale.
+    $config = scoop config 6>$null
+    if ($config.use_sqlite_cache) {
+        Write-Warning "Scoop's SQLite cache is enabled; using local manifests. Scoop's own updater maintains the cache."
+        return
+    }
+
+    $prefix = scoop prefix scoop 6>$null
+    if ($LASTEXITCODE -ne 0 -or -not $prefix) {
+        Write-Warning 'Could not locate the Scoop installation; using local manifests.'
+        return
+    }
+
+    $bucketPath = [IO.Path]::GetFullPath((Join-Path $prefix '../../../buckets'))
+    if (-not (Test-Path -LiteralPath $bucketPath -PathType Container)) {
+        return
+    }
+
+    $PSNativeCommandUseErrorActionPreference = $false
+    foreach ($bucket in (Get-ChildItem -LiteralPath $bucketPath -Directory)) {
+        if (-not (Test-Path -LiteralPath (Join-Path $bucket.FullName '.git'))) {
+            continue
+        }
+
+        Write-Verbose "Refreshing Scoop bucket '$($bucket.Name)'."
+        $messages = & $git -C $bucket.FullName pull --quiet --ff-only --no-rebase --no-autostash 2>&1
+        if ($LASTEXITCODE -ne 0) {
+            Write-Warning "Could not refresh Scoop bucket '$($bucket.Name)'; using its local manifests."
+            Write-Verbose ($messages -join [Environment]::NewLine)
+        }
+    }
+}
+
 function Get-ScoopStatus {
     <#
     .SYNOPSIS
     Shows the desired, installed, and latest versions of Scoop apps.
     .DESCRIPTION
-    Lists installed apps and per-user apps pinned in packages.json. Latest is
-    read from the desired bucket when specified, or from the installed source.
+    Refreshes Git-backed Scoop buckets before listing installed and pinned apps.
+    Latest is read from the desired bucket when specified, or from the installed source.
+    .PARAMETER SkipUpdate
+    Compares against the local manifests without refreshing the buckets.
     #>
     [CmdletBinding()]
     param(
-        [string] $Path = (Join-Path ($env:XDG_CONFIG_HOME ?? (Join-Path $HOME '.config')) 'scoop/packages.json')
+        [string] $Path = (Join-Path ($env:XDG_CONFIG_HOME ?? (Join-Path $HOME '.config')) 'scoop/packages.json'),
+        [switch] $SkipUpdate
     )
 
     $desired = @{}
@@ -237,6 +283,9 @@ function Get-ScoopStatus {
     }
 
     $scoop = Get-Command scoop -ErrorAction Stop
+    if (-not $SkipUpdate) {
+        Update-ScoopBuckets
+    }
     if (-not (Get-FormatData -TypeName 'Dotfiles.ScoopStatus')) {
         Update-FormatData -AppendPath (Join-Path $PSScriptRoot 'scoop-status.format.ps1xml')
     }
