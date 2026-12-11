@@ -24,6 +24,8 @@ Configurations target both Windows and Linux. Where platform differences exist, 
 
 Chezmoi data (`data:` in chezmoi.yaml) parameterises paths and feature flags so the same templates produce correct output on either OS.
 
+When running on Windows, read [Windows package management](docs/windows-package-management.md) for the package-manager priority, install scope, and versioning policy.
+
 ## Ownership and Profiles
 
 The repo is shared across work and personal machines. To avoid leaking company-specific configuration into personal installs (or vice versa), the repo uses a **profile system** that controls which files are synced to a given target.
