@@ -29,6 +29,12 @@
             "Info": "",
             "Source": "extras",
             "Version": "2.9.3"
+        },
+        {
+            "Name": "wslkit",
+            "Info": "",
+            "Source": "wslkit",
+            "Version": "0.4.0"
         }
     ],
     "buckets": [
@@ -43,6 +49,12 @@
             "Source": "https://github.com/ScoopInstaller/Extras",
             "Updated": "2025-12-16T16:33:02+00:00",
             "Manifests": 2229
+        },
+        {
+            "Name": "wslkit",
+            "Source": "https://github.com/wslkit/scoop-wslkit",
+            "Updated": "2026-11-20T20:19:00+00:00",
+            "Manifests": 1
         }
     ]
 }
