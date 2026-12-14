@@ -305,9 +305,9 @@ version = "0.27.0"
 backend = "aqua:sharkdp/bat"
 
 [tools.bat."platforms.linux-arm64"]
-checksum = "sha256:42227d776ba1ee48f7f66d666264e36fbfcb826104bea565b740a6240727635e"
-url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803661087"
+checksum = "sha256:4a071fc6bcf3cd6eca70981b172cf0f0e25ba8caa286daddaf4303576172f9bd"
+url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803660755"
 
 [tools.bat."platforms.linux-arm64-musl"]
 checksum = "sha256:4a071fc6bcf3cd6eca70981b172cf0f0e25ba8caa286daddaf4303576172f9bd"
@@ -315,9 +315,9 @@ url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-aarc
 url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803660755"
 
 [tools.bat."platforms.linux-x64"]
-checksum = "sha256:0ac86f417ef02d5dc07ac641c84ee979d3781a6482656fa957b3803737955223"
-url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803662118"
+checksum = "sha256:350b244087c555d316f82c3c2ee45e3273b4dac2530890be892452eb8aa3d22c"
+url = "https://github.com/sharkdp/bat/releases/download/v0.27.0/bat-v0.27.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/sharkdp/bat/releases/assets/803660760"
 
 [tools.bat."platforms.linux-x64-musl"]
 checksum = "sha256:350b244087c555d316f82c3c2ee45e3273b4dac2530890be892452eb8aa3d22c"
@@ -357,14 +357,14 @@ provenance = "cosign"
 
 [tools.chezmoi."platforms.linux-x64"]
 checksum = "sha256:5f2024119a1860f18f2243b892dd43a79f0fefe2ebef9786ee143f4d5fd69ccb"
-url = "https://github.com/twpayne/chezmoi/releases/download/v2.74.2/chezmoi_2.74.2_linux-glibc_amd64.tar.gz"
-url_api = "https://api.github.com/repos/twpayne/chezmoi/releases/assets/780830137"
+url = "https://github.com/twpayne/chezmoi/releases/download/v2.74.2/chezmoi_2.74.2_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/twpayne/chezmoi/releases/assets/780829530"
 provenance = "cosign"
 
 [tools.chezmoi."platforms.linux-x64-musl"]
-checksum = "sha256:5f2024119a1860f18f2243b892dd43a79f0fefe2ebef9786ee143f4d5fd69ccb"
-url = "https://github.com/twpayne/chezmoi/releases/download/v2.74.2/chezmoi_2.74.2_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/twpayne/chezmoi/releases/assets/780829530"
+checksum = "sha256:0570eea5af5dea146d872423a65bdf46f140087fbb01ed279dc0c219e1e1da49"
+url = "https://github.com/twpayne/chezmoi/releases/download/v2.74.2/chezmoi_2.74.2_linux-musl_amd64.tar.gz"
+url_api = "https://api.github.com/repos/twpayne/chezmoi/releases/assets/780830165"
 provenance = "cosign"
 
 [tools.chezmoi."platforms.macos-arm64"]
@@ -578,9 +578,9 @@ url = "https://github.com/dandavison/delta/releases/download/0.23.0/delta-0.23.0
 url_api = "https://api.github.com/repos/dandavison/delta/releases/assets/805657477"
 
 [tools.delta."platforms.linux-x64"]
-checksum = "sha256:eca9c305f0164bc51413f68aa0722c5bf9d879881fe006a65464ff4325519f26"
-url = "https://github.com/dandavison/delta/releases/download/0.23.0/delta-0.23.0-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/dandavison/delta/releases/assets/805654304"
+checksum = "sha256:1472cad04c27ef25e986a04bdec77f8eb0c2ba3b1a8c9c0a5ac5440e2a10c17a"
+url = "https://github.com/dandavison/delta/releases/download/0.23.0/delta-0.23.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/dandavison/delta/releases/assets/805655490"
 
 [tools.delta."platforms.linux-x64-musl"]
 checksum = "sha256:1472cad04c27ef25e986a04bdec77f8eb0c2ba3b1a8c9c0a5ac5440e2a10c17a"
@@ -602,9 +602,9 @@ version = "10.5.2"
 backend = "aqua:sharkdp/fd"
 
 [tools.fd."platforms.linux-arm64"]
-checksum = "sha256:4b144f38bd7352cd4c95020b58e8e575476e60edcdf1dc5e0733e3d01efba6dd"
-url = "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/sharkdp/fd/releases/assets/719978299"
+checksum = "sha256:63ea52cb31586e6d98efa2f06d73d542f16c7d0c4af0f07b579aaf9714cf907a"
+url = "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/sharkdp/fd/releases/assets/719977268"
 
 [tools.fd."platforms.linux-arm64-musl"]
 checksum = "sha256:63ea52cb31586e6d98efa2f06d73d542f16c7d0c4af0f07b579aaf9714cf907a"
@@ -612,9 +612,9 @@ url = "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-aarch6
 url_api = "https://api.github.com/repos/sharkdp/fd/releases/assets/719977268"
 
 [tools.fd."platforms.linux-x64"]
-checksum = "sha256:985e24041e9ef6e9a38e9e088743405dde23d7220aa96740f091862167d9ff28"
-url = "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/sharkdp/fd/releases/assets/719976301"
+checksum = "sha256:7e2d07fa2b8807642aaec67b7e2972a9fbe4db26fcb340a7372392db42b26694"
+url = "https://github.com/sharkdp/fd/releases/download/v10.5.2/fd-v10.5.2-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/sharkdp/fd/releases/assets/719976098"
 
 [tools.fd."platforms.linux-x64-musl"]
 checksum = "sha256:7e2d07fa2b8807642aaec67b7e2972a9fbe4db26fcb340a7372392db42b26694"
@@ -760,50 +760,43 @@ url = "https://github.com/mbuilov/sed-windows/releases/download/sed-4.9-x64-fixe
 url_api = "https://api.github.com/repos/mbuilov/sed-windows/releases/assets/191451792"
 
 [[tools.gopass]]
-version = "1.17.5"
+version = "1.17.6"
 backend = "aqua:gopasspw/gopass"
 
 [tools.gopass."platforms.linux-arm64"]
-checksum = "sha256:b1f9951daed81847c4732ad9d878e7b0f318a32d7da4bdc46815c2b1bc02f704"
-url = "https://github.com/gopasspw/gopass/releases/download/v1.17.5/gopass-1.17.5-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/779863937"
-provenance = "cosign"
+checksum = "sha256:a7b4917ee485a160f6495639150870ab3a22fc27b6787dc348ca6ac44a92c150"
+url = "https://github.com/gopasspw/gopass/releases/download/v1.17.6/gopass-1.17.6-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/842112444"
 
 [tools.gopass."platforms.linux-arm64-musl"]
-checksum = "sha256:b1f9951daed81847c4732ad9d878e7b0f318a32d7da4bdc46815c2b1bc02f704"
-url = "https://github.com/gopasspw/gopass/releases/download/v1.17.5/gopass-1.17.5-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/779863937"
-provenance = "cosign"
+checksum = "sha256:a7b4917ee485a160f6495639150870ab3a22fc27b6787dc348ca6ac44a92c150"
+url = "https://github.com/gopasspw/gopass/releases/download/v1.17.6/gopass-1.17.6-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/842112444"
 
 [tools.gopass."platforms.linux-x64"]
-checksum = "sha256:956a8492d154245f29df481aa3cc6439789a047e1d942aeccc2daf2a6a94daa4"
-url = "https://github.com/gopasspw/gopass/releases/download/v1.17.5/gopass-1.17.5-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/779864073"
-provenance = "cosign"
+checksum = "sha256:ab026429757c3597ad1d51b84505c954ebb57da1f7fb44883978404b347ee231"
+url = "https://github.com/gopasspw/gopass/releases/download/v1.17.6/gopass-1.17.6-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/842112463"
 
 [tools.gopass."platforms.linux-x64-musl"]
-checksum = "sha256:956a8492d154245f29df481aa3cc6439789a047e1d942aeccc2daf2a6a94daa4"
-url = "https://github.com/gopasspw/gopass/releases/download/v1.17.5/gopass-1.17.5-linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/779864073"
-provenance = "cosign"
+checksum = "sha256:ab026429757c3597ad1d51b84505c954ebb57da1f7fb44883978404b347ee231"
+url = "https://github.com/gopasspw/gopass/releases/download/v1.17.6/gopass-1.17.6-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/842112463"
 
 [tools.gopass."platforms.macos-arm64"]
-checksum = "sha256:a96c8aed3d32c8768b2f2b690c3d1f0f5aeb4445fd0877e9d4c5c105adb209ce"
-url = "https://github.com/gopasspw/gopass/releases/download/v1.17.5/gopass-1.17.5-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/779863846"
-provenance = "cosign"
+checksum = "sha256:fe26a15228e4e234b079392a4c5043842e79be91716ec917fe2619136a120559"
+url = "https://github.com/gopasspw/gopass/releases/download/v1.17.6/gopass-1.17.6-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/842112388"
 
 [tools.gopass."platforms.macos-x64"]
-checksum = "sha256:dc1740595bdde75bebe3d56ed0b30ba42c4101930bc6625a95de9176db7cfcf4"
-url = "https://github.com/gopasspw/gopass/releases/download/v1.17.5/gopass-1.17.5-darwin-amd64.tar.gz"
-url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/779863989"
-provenance = "cosign"
+checksum = "sha256:631b235276c1e43cf1084e7e83cdd8a59bf985b643f066614453fa2c6bf529f0"
+url = "https://github.com/gopasspw/gopass/releases/download/v1.17.6/gopass-1.17.6-darwin-amd64.tar.gz"
+url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/842112394"
 
 [tools.gopass."platforms.windows-x64"]
-checksum = "sha256:17b4cc64a0b1626a7bf311156005c46f3632dd2b18f703c244f12eec47234c99"
-url = "https://github.com/gopasspw/gopass/releases/download/v1.17.5/gopass-1.17.5-windows-amd64.zip"
-url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/779863991"
-provenance = "cosign"
+checksum = "sha256:313d40bbf10de1489c1ef0721c660231a7c4be62a3ca21b5b0528e6d0c2929f2"
+url = "https://github.com/gopasspw/gopass/releases/download/v1.17.6/gopass-1.17.6-windows-amd64.zip"
+url_api = "https://api.github.com/repos/gopasspw/gopass/releases/assets/842112465"
 
 [[tools."http:grep"]]
 version = "3.12"
@@ -1036,14 +1029,14 @@ url = "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16
 url_api = "https://api.github.com/repos/BurntSushi/ripgrep/releases/assets/780739969"
 
 [tools.ripgrep."platforms.linux-arm64-musl"]
-checksum = "sha256:0b0bddcfaf42be1f3c56bf929d70defd1a2d96f2577aecbd7029a3734ddb4740"
-url = "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/BurntSushi/ripgrep/releases/assets/780739969"
+checksum = "sha256:374f1886be881e8e8683d7107278f7af1b6017fda75eb97de71f5783f42b0110"
+url = "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/BurntSushi/ripgrep/releases/assets/780740689"
 
 [tools.ripgrep."platforms.linux-x64"]
-checksum = "sha256:165451eaf35f977c0bd6cff1fb93e4fcce0ebd87e90a4b5e976507baf50f4a03"
-url = "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/BurntSushi/ripgrep/releases/assets/780739448"
+checksum = "sha256:54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0"
+url = "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/BurntSushi/ripgrep/releases/assets/780740424"
 
 [tools.ripgrep."platforms.linux-x64-musl"]
 checksum = "sha256:54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0"
@@ -1260,9 +1253,9 @@ version = "0.13.10"
 backend = "aqua:astral-sh/uv"
 
 [tools.uv."platforms.linux-arm64"]
-checksum = "sha256:14590f644805a6234ffe071154340669e38137f38e60aa9629690119704107d2"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788884668"
+checksum = "sha256:68174084fe40b6300361c5b2038066120dc62c92920c22a0f31f6fc74b066b57"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788884695"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-arm64-musl"]
@@ -1272,9 +1265,9 @@ url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788884695"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64"]
-checksum = "sha256:bf65ac1a0af10f92c522d91ac096c7c0a39657647b155577e7836c2cbbb4526c"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788885027"
+checksum = "sha256:5597970380083a340b7983af05a84824b4db1c62b7059c796935b7fd6dc95fd2"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.10/uv-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/788885050"
 provenance = "github-attestations"
 
 [tools.uv."platforms.linux-x64-musl"]

@@ -5,6 +5,7 @@ chezmoi = "2"
 "conda:grep" = { version = "3", os = "linux" }
 "conda:less" = "710"
 "conda:sed" = { version = "4", os = "linux" }
+cosign = "3"
 delta = "latest"
 fd = "latest"
 fzf = "latest"
