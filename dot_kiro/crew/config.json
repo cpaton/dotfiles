@@ -42,7 +42,8 @@
       "code-review-sage",
       "crew-companion",
       "mochi",
-      "ops-mission-control"
+      "ops-mission-control",
+      "md-notebook"
     ],
     "apps_trusted_local": [],
     "apps_trusted_repositories": {
@@ -64,7 +65,8 @@
       "code-review-sage": "https://github.com/KiroCrewCaptain/kirocrew-app-code-review-sage",
       "crew-companion": "https://github.com/KiroCrewCaptain/kirocrew-app-crew-companion",
       "mochi": "https://github.com/KiroCrewCaptain/kirocrew-app-mochi",
-      "ops-mission-control": "https://github.com/KiroCrewCaptain/kirocrew-app-ops-mission-control"
+      "ops-mission-control": "https://github.com/KiroCrewCaptain/kirocrew-app-ops-mission-control",
+      "md-notebook": "https://github.com/KiroCrewCaptain/kirocrew-app-md-notebook"
     },
     "jail": "auto",
     "dangerously_skip_permissions": true,
@@ -252,6 +254,14 @@
         "addedName": true,
         "setRepository": true,
         "removedLocal": false
+      },
+      "md-notebook": {
+        "state": "adopted",
+        "repository": "https://github.com/KiroCrewCaptain/kirocrew-app-md-notebook",
+        "commit": "ad86662fc977fa3c459a4477021d9076d000d650",
+        "addedName": true,
+        "setRepository": true,
+        "removedLocal": false
       }
     },
     "apps_builtin_adoption_nav": {
@@ -330,6 +340,10 @@
       "ops-mission-control": {
         "route": "/ops-mission-control",
         "icon": "Radio"
+      },
+      "md-notebook": {
+        "route": "/md-notebook",
+        "icon": "NotebookPen"
       }
     }
   },
